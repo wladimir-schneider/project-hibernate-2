@@ -1,5 +1,8 @@
 package entity;
 
+
+import java.util.Arrays;
+
 public enum Rating {
     G("G"),
     PG("PG"),
@@ -11,5 +14,19 @@ public enum Rating {
 
     Rating(String value) {
         this.value = value;
+    }
+
+    public String getValue() {
+        return value;
+    }
+
+    public static Rating fromValue(String value) {
+        if (value == null || value.isBlank()) {
+            return null;
+        }
+        return Arrays.stream(values())
+                .filter(rating -> rating.value.equals(value))
+                .findFirst()
+                .orElseThrow(() -> new IllegalArgumentException("Unknown rating: " + value));
     }
 }

@@ -1,16 +1,13 @@
 package entity;
 
-import lombok.Getter;
 
-import static java.util.Objects.isNull;
+import java.util.Arrays;
 
-@Getter
 public enum Features {
     TRAILERS("Trailers"),
-    COMMETARIES("Commentaries"),
+    COMMENTARIES("Commentaries"),
     DELETED_SCENES("Deleted Scenes"),
-    BEHEIND_THE_SCENES("Behind the Scenes");
-
+    BEHIND_THE_SCENES("Behind the Scenes");
 
     private final String value;
 
@@ -18,17 +15,17 @@ public enum Features {
         this.value = value;
     }
 
-    public static Features getFeatureByValue(String value){
-        if(isNull(value) || value.isEmpty()){
+    public String getValue() {
+        return value;
+    }
+
+    public static Features fromValue(String value) {
+        if (value == null || value.isBlank()) {
             return null;
         }
-
-        Features[] features = Features.values();
-        for(Features features1 : features){
-            if(features1.value.equals(value)){
-                return features1;
-            }
-        }
-        return null;
+        return Arrays.stream(values())
+                .filter(feature -> feature.value.equals(value))
+                .findFirst()
+                .orElse(null);
     }
 }

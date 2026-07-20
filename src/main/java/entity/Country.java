@@ -1,30 +1,46 @@
 package entity;
 
 import jakarta.persistence.*;
-import lombok.Getter;
-import lombok.NoArgsConstructor;
-import lombok.Setter;
 import org.hibernate.annotations.UpdateTimestamp;
 
 import java.time.LocalDateTime;
 
 @Entity
-@Getter
-@Setter
-@NoArgsConstructor
-@Table(schema = "moivie", name = "country")
+@Table(name = "country")
 public class Country {
     @Id
-    @Column(name = "country_id")
     @GeneratedValue(strategy = GenerationType.IDENTITY)
+    @Column(name = "country_id")
     private Short id;
 
-    @Column(name = "country")
+    @Column(name = "country", nullable = false, length = 50)
     private String title;
 
-    @Column(name = "last_update")
     @UpdateTimestamp
+    @Column(name = "last_update", nullable = false)
     private LocalDateTime lastUpdate;
 
+    public Short getId() {
+        return id;
+    }
 
+    public void setId(Short id) {
+        this.id = id;
+    }
+
+    public String getTitle() {
+        return title;
+    }
+
+    public void setTitle(String title) {
+        this.title = title;
+    }
+
+    public LocalDateTime getLastUpdate() {
+        return lastUpdate;
+    }
+
+    public void setLastUpdate(LocalDateTime lastUpdate) {
+        this.lastUpdate = lastUpdate;
+    }
 }
