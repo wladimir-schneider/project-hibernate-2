@@ -15,7 +15,7 @@ import java.time.LocalDateTime;
 @Table(schema = "movie", name = "city")
 public class City {
     @Id
-    @Column(name = "film_id")
+    @Column(name = "city_id")
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Short id;
 

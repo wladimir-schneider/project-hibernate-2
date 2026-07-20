@@ -22,7 +22,7 @@ public class Film {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     @Column(name = "film_id", columnDefinition = "smallint UNSIGNED not null")
-    private Short id;
+    private Short filmId;
 
     @Column(name = "title", nullable = false, length = 128)
     private String title;
@@ -30,8 +30,8 @@ public class Film {
     @Column(name = "description", columnDefinition = "text")
     private String description;
 
-    @Column(name = "release_year")
-    private Year releaseYear;
+    @Column(name = "release_year", columnDefinition = "year")
+    private Short releaseYear;
 
     @ManyToOne
     @JoinColumn(name = "language_id", nullable = false)

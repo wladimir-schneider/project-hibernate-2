@@ -23,7 +23,6 @@ public class FilmText {
     @Column(name = "title", nullable = false)
     private String title;
 
-    @Lob
     @Column(name = "description")
     private String description;
 }

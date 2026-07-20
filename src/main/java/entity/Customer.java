@@ -40,7 +40,7 @@ public class Customer {
     @Convert(converter = org.hibernate.type.NumericBooleanConverter.class)
     private Boolean isActive;
 
-    @Column(name = "crate_date")
+    @Column(name = "create_date")
     @CreationTimestamp
     private LocalDateTime createDate;
 

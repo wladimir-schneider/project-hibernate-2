@@ -16,9 +16,9 @@ import java.util.Set;
 @NoArgsConstructor
 public class Category {
     @Id
-    @GeneratedValue(strategy = GenerationType.AUTO)
-    @Column(name = "category_id", columnDefinition = "tinyint UNSIGNED not null")
-    private short id;
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    @Column(name = "category_id", columnDefinition = "tinyint UNSIGNED")
+    private Byte id;
 
     @Column(name = "name", nullable = false, length = 25)
     private String name;

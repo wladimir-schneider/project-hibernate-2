@@ -20,7 +20,7 @@ public class Language {
     @Column(name = "language_id", columnDefinition = "tinyint UNSIGNED not null")
     private Byte id;
 
-    @Column(name = "name", nullable = false, length = 20)
+    @Column(name = "name", nullable = false, columnDefinition = "char(20)")
     private String name;
 
     @UpdateTimestamp

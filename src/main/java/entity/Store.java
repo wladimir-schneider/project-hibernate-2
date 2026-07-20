@@ -25,7 +25,7 @@ public class Store {
     private Staff staff;
 
     @OneToOne
-    @JoinColumn(name = "adress_id")
+    @JoinColumn(name = "address_id")
     private Address address;
 
     @Column(name = "last_update")

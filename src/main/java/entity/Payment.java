@@ -30,7 +30,7 @@ public class Payment {
     @JoinColumn(name = "staff_id")
     private Staff staff;
 
-    @OneToMany
+    @ManyToOne
     @JoinColumn(name = "rental_id")
     private Rental rental;
 
